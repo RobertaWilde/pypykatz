@@ -68,6 +68,45 @@ Currently supported data sources:
 2. offline (hive files)  
 3. `your project here` seriously, it's super-simple to integrate.
 
+#### Incremental offline hive parsing
+
+Large repeated registry dumps can be parsed with an offset/checkpoint cache. The cache stores REGF change markers, HBIN/cell offsets, cell digests and the merged key/value catalog. Unchanged hives reuse the checkpoint; changed hives reparse only changed/new cells and merge them with retained offsets. If the checkpoint is corrupt, incompatible, or the hive layout cannot be reconciled safely, pypykatz automatically falls back to the original full `AIOWinRegHive` parser.
+
+CLI example:
+
+```
+pypykatz registry SYSTEM.hive --sam SAM.hive --security SECURITY.hive --software SOFTWARE.hive \
+  --incremental --incremental-cache-dir /var/cache/pypykatz-registry
+```
+
+Library example:
+
+```python
+from pypykatz.registry.offline_parser import OffineRegistry
+
+registry = OffineRegistry.from_files(
+    'SYSTEM.hive',
+    sam_path='SAM.hive',
+    security_path='SECURITY.hive',
+    software_path='SOFTWARE.hive',
+    incremental=True,
+    cache_dir='/var/cache/pypykatz-registry',
+)
+```
+
+The default `incremental=False` behavior and all existing `OffineRegistry.from_files(...)` positional arguments remain unchanged. The lower-level compatible wrapper is `pypykatz.registry.incremental.IncrementalRegistryHive`, which exposes the same synchronous hive methods used by the registry parsers (`setup`, `find_key`, `enum_key`, `list_values`, `get_value`, `get_class`, `walk`, and `close`).
+
+A three-hive consistency and timing acceptance runner is available at `scripts/benchmark_registry_incremental.py`. It can either generate three deterministic large hives with a local key-update and corrupt-checkpoint case, or compare supplied hive paths:
+
+```
+python scripts/benchmark_registry_incremental.py --generate --count 3 \
+  --keys 20000 --groups 200 --values-per-key 4 --payload-size 256 \
+  --work-dir /tmp/pypykatz-acceptance --report /tmp/pypykatz-acceptance/report.json
+
+python scripts/benchmark_registry_incremental.py /path/to/SYSTEM /path/to/SAM /path/to/SECURITY \
+  --work-dir /tmp/pypykatz-acceptance
+```
+
 ### DPAPI functions - MASTERKEY/BLOB/VAULT/CREDENTIAL
 DPAPI is the protector of local secrets of many kinds. Currently the project supports decrypting masterkeys, dpapi blobs, credential files, vault files.  
 The results are not 100% correct, as there is not much documentation on most of these things. PR is always welcomed!

@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid66746",
+  "B": "/home/dev/feedback/uid66746",
+  "sha": "044aaf3b1624dc6c9870c8dfe89ed95ecd0f6440",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "skelsec",
+    "repo": "pypykatz",
+    "sha": "044aaf3b1624dc6c9870c8dfe89ed95ecd0f6440"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "pypykatz",
+    "cloneUrl": "https://github.com/RobertaWilde/pypykatz.git"
+  },
+  "at": "2026-12-03T21:51:54.898Z"
+}

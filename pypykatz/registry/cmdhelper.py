@@ -29,6 +29,8 @@ class RegistryCMDHelper:
 		group.add_argument('--software', help='path to the SOFTWARE registry hive')
 		group.add_argument('-o', '--outfile', help = 'Save results to file (you can specify --json for json file, or text format will be written)')
 		group.add_argument('--json', action='store_true',help = 'Print credentials in JSON format')
+		group.add_argument('--incremental', action='store_true', help='Use offset/checkpoint based incremental hive parsing and merge cache')
+		group.add_argument('--incremental-cache-dir', help='Directory for incremental hive checkpoints (default: system temporary directory)')
 		
 	def execute(self, args):
 		if len(self.keywords) > 0 and args.command in self.keywords:
@@ -67,7 +69,14 @@ class RegistryCMDHelper:
 			
 	def run(self, args):
 		from pypykatz.registry.offline_parser import OffineRegistry
-		po = OffineRegistry.from_files(args.system, args.sam, args.security, args.software)
-		
+		po = OffineRegistry.from_files(
+			args.system,
+			args.sam,
+			args.security,
+			args.software,
+			incremental = getattr(args, 'incremental', False),
+			cache_dir = getattr(args, 'incremental_cache_dir', None),
+		)
+
 		self.process_results(po, args)
-		
+

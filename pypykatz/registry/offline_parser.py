@@ -4,10 +4,12 @@
 #  Tamas Jos (@skelsec)
 #
 
+import io
 import json
 from aiowinreg.hive import AIOWinRegHive
 
 from pypykatz.registry import logger
+from pypykatz.registry.incremental import IncrementalRegistryHive, default_cache_dir
 from pypykatz.commons.common import UniversalEncoder
 from pypykatz.registry.sam.sam import *
 from pypykatz.registry.security.security import *
@@ -111,27 +113,36 @@ class OffineRegistry:
 		return OffineRegistry.from_files(system_buff, sam_path = sam_buff, security_path = security_buff, software_path = software_buff, notfile = True)
 		
 	@staticmethod
-	def from_files(system_path, sam_path = None, security_path = None, software_path = None, notfile = False):
+	def _make_hive(handle, source_path, incremental, cache_dir):
+		if not incremental:
+			return AIOWinRegHive(handle)
+		return IncrementalRegistryHive(
+			handle,
+			source_path=source_path,
+			cache_dir=cache_dir or default_cache_dir(),
+		)
+
+	@staticmethod
+	def from_files(system_path, sam_path = None, security_path = None, software_path = None, notfile = False, incremental = False, cache_dir = None):
 		po = OffineRegistry()
+		sys_hive = sam_hive = sec_hive = sof_hive = None
+
+		def open_hive_handle(path):
+			if notfile:
+				return path, None
+			return open(path, 'rb'), path
 		
 		try:
-			if notfile == True:
-				sys_hive = system_path
-			else:
-				sys_hive = open(system_path, 'rb')
-			po.system_hive = AIOWinRegHive(sys_hive)
+			sys_hive, sys_source = open_hive_handle(system_path)
+			po.system_hive = OffineRegistry._make_hive(sys_hive, sys_source, incremental, cache_dir)
 		except Exception as e:
 			logger.error('Failed to open SYSTEM hive! Reason: %s' % str(e))
 			raise e
 		
 		if sam_path:
 			try:
-				if notfile == True:
-					sam_hive = sam_path
-				else:
-					sam_hive = open(sam_path, 'rb')
-
-				po.sam_hive = AIOWinRegHive(sam_hive)
+				sam_hive, sam_source = open_hive_handle(sam_path)
+				po.sam_hive = OffineRegistry._make_hive(sam_hive, sam_source, incremental, cache_dir)
 			except Exception as e:
 				logger.error('Failed to open SAM hive! Reason: %s' % str(e))
 				raise e
@@ -141,11 +152,8 @@ class OffineRegistry:
 			
 		if security_path:
 			try:
-				if notfile == True:
-					sec_hive = security_path
-				else:
-					sec_hive = open(security_path, 'rb')				
-				po.security_hive = AIOWinRegHive(sec_hive)
+				sec_hive, sec_source = open_hive_handle(security_path)
+				po.security_hive = OffineRegistry._make_hive(sec_hive, sec_source, incremental, cache_dir)
 			except Exception as e:
 				logger.error('Failed to open SECURITY hive! Reason: %s' % str(e))
 				raise e
@@ -155,12 +163,8 @@ class OffineRegistry:
 			
 		if software_path:
 			try:
-				if notfile == True:
-					sof_hive = software_path
-				else:
-					sof_hive = open(software_path, 'rb')
-				
-				po.software_hive = AIOWinRegHive(sof_hive)
+				sof_hive, sof_source = open_hive_handle(software_path)
+				po.software_hive = OffineRegistry._make_hive(sof_hive, sof_source, incremental, cache_dir)
 			except Exception as e:
 				logger.error('Failed to open SECURITY hive! Reason: %s' % str(e))
 				raise e
@@ -170,24 +174,26 @@ class OffineRegistry:
 		
 		
 		po.get_secrets()
-		try:
-			sec_hive.close()
-		except:
-			pass
-		try:
-			sam_hive.close()
-		except:
-			pass
-		try:
-			sys_hive.close()
-		except:
-			pass
-		try:
-			sof_hive.close()
-		except:
-			pass
+		for hive in [po.system_hive, po.sam_hive, po.security_hive, po.software_hive]:
+			try:
+				if hive is not None:
+					hive.close()
+			except:
+				pass
 		
 		return po
+
+	@staticmethod
+	def from_files_incremental(system_path, sam_path = None, security_path = None, software_path = None, notfile = False, cache_dir = None):
+		return OffineRegistry.from_files(
+			system_path,
+			sam_path = sam_path,
+			security_path = security_path,
+			software_path = software_path,
+			notfile = notfile,
+			incremental = True,
+			cache_dir = cache_dir,
+		)
 	
 	@staticmethod
 	def from_live_system():

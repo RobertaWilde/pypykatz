@@ -1,0 +1,155 @@
+{
+  "acceptance_passed": true,
+  "all_consistent": true,
+  "all_fallbacks_correct": true,
+  "generated": true,
+  "hive_count": 3,
+  "hives": [
+    {
+      "delta_speedup_vs_full_updated": 1.1894307106563267,
+      "full_base_seconds": 2.0044058980001864,
+      "full_updated_seconds": 2.3291233219997594,
+      "incremental_cold_consistent": true,
+      "incremental_cold_mode": "cold",
+      "incremental_cold_seconds": 3.4968427490002796,
+      "incremental_delta_consistent": true,
+      "incremental_delta_mode": "updated",
+      "incremental_delta_seconds": 1.9581832730000315,
+      "incremental_delta_stats": {
+        "cells_added_or_changed": 322,
+        "cells_removed": 6,
+        "cells_scanned": 8278,
+        "cells_unchanged": 7956,
+        "elapsed_seconds": 0.6194828520001465,
+        "hbins_changed": 238,
+        "hbins_scanned": 7741,
+        "indexes_reparsed": 3,
+        "keys_reparsed": 303,
+        "mode": "updated",
+        "values_reparsed": 16
+      },
+      "incremental_warm_consistent": true,
+      "incremental_warm_mode": "unchanged",
+      "incremental_warm_seconds_median": 1.6050503679998656,
+      "incremental_warm_seconds_samples": [
+        1.5244410510003945,
+        1.6050503679998656,
+        1.723850926000523
+      ],
+      "invalid_checkpoint_fallback": {
+        "consistent": true,
+        "elapsed_seconds": 2.359767056000237,
+        "fallback_used": true,
+        "mode": "full-fallback",
+        "reason": "DatabaseError: file is not a database",
+        "stats": {
+          "mode": "full-fallback",
+          "reason": "DatabaseError: file is not a database"
+        }
+      },
+      "name": "hive-01.hive",
+      "path": "/tmp/pypykatz-acceptance-index/hive-01.hive",
+      "path_count": 20203,
+      "size_bytes": 31711232,
+      "warm_speedup_vs_full_base": 1.2488118366640282
+    },
+    {
+      "delta_speedup_vs_full_updated": 1.0524661415115895,
+      "full_base_seconds": 2.000134343999889,
+      "full_updated_seconds": 2.6334230210004534,
+      "incremental_cold_consistent": true,
+      "incremental_cold_mode": "cold",
+      "incremental_cold_seconds": 3.557866420999744,
+      "incremental_delta_consistent": true,
+      "incremental_delta_mode": "updated",
+      "incremental_delta_seconds": 2.5021451209995575,
+      "incremental_delta_stats": {
+        "cells_added_or_changed": 322,
+        "cells_removed": 6,
+        "cells_scanned": 8278,
+        "cells_unchanged": 7956,
+        "elapsed_seconds": 0.6034062669996274,
+        "hbins_changed": 238,
+        "hbins_scanned": 7741,
+        "indexes_reparsed": 3,
+        "keys_reparsed": 303,
+        "mode": "updated",
+        "values_reparsed": 16
+      },
+      "incremental_warm_consistent": true,
+      "incremental_warm_mode": "unchanged",
+      "incremental_warm_seconds_median": 1.31735840500005,
+      "incremental_warm_seconds_samples": [
+        1.31735840500005,
+        2.4803441879994352,
+        1.298521730000175
+      ],
+      "invalid_checkpoint_fallback": {
+        "consistent": true,
+        "elapsed_seconds": 2.1176863000000594,
+        "fallback_used": true,
+        "mode": "full-fallback",
+        "reason": "DatabaseError: file is not a database",
+        "stats": {
+          "mode": "full-fallback",
+          "reason": "DatabaseError: file is not a database"
+        }
+      },
+      "name": "hive-02.hive",
+      "path": "/tmp/pypykatz-acceptance-index/hive-02.hive",
+      "path_count": 20203,
+      "size_bytes": 31711232,
+      "warm_speedup_vs_full_base": 1.5182917089292896
+    },
+    {
+      "delta_speedup_vs_full_updated": 1.5210515553169321,
+      "full_base_seconds": 2.4136653850000584,
+      "full_updated_seconds": 3.238029944000118,
+      "incremental_cold_consistent": true,
+      "incremental_cold_mode": "cold",
+      "incremental_cold_seconds": 3.9373829429996476,
+      "incremental_delta_consistent": true,
+      "incremental_delta_mode": "updated",
+      "incremental_delta_seconds": 2.128810119999798,
+      "incremental_delta_stats": {
+        "cells_added_or_changed": 322,
+        "cells_removed": 6,
+        "cells_scanned": 8278,
+        "cells_unchanged": 7956,
+        "elapsed_seconds": 0.6003567000007024,
+        "hbins_changed": 238,
+        "hbins_scanned": 7741,
+        "indexes_reparsed": 3,
+        "keys_reparsed": 303,
+        "mode": "updated",
+        "values_reparsed": 16
+      },
+      "incremental_warm_consistent": true,
+      "incremental_warm_mode": "unchanged",
+      "incremental_warm_seconds_median": 1.807672224000271,
+      "incremental_warm_seconds_samples": [
+        1.929161739999472,
+        1.807672224000271,
+        1.7556782959991324
+      ],
+      "invalid_checkpoint_fallback": {
+        "consistent": true,
+        "elapsed_seconds": 2.2562123229999997,
+        "fallback_used": true,
+        "mode": "full-fallback",
+        "reason": "DatabaseError: file is not a database",
+        "stats": {
+          "mode": "full-fallback",
+          "reason": "DatabaseError: file is not a database"
+        }
+      },
+      "name": "hive-03.hive",
+      "path": "/tmp/pypykatz-acceptance-index/hive-03.hive",
+      "path_count": 20203,
+      "size_bytes": 31711232,
+      "warm_speedup_vs_full_base": 1.3352339837687834
+    }
+  ],
+  "minimum_delta_speedup": 1.0524661415115895,
+  "minimum_warm_speedup": 1.2488118366640282
+}
